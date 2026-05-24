@@ -1,12 +1,15 @@
 # unipbr-face-recognition-desktop
 
-Sistema desktop de reconhecimento facial desenvolvido em Java com o objetivo de realizar o cadastro e a identificação de usuários por biometria facial, utilizando captura por webcam e armazenamento local em banco de dados SQLite.
+Sistema desktop de reconhecimento facial desenvolvido em Java para cadastro, captura e identificação de usuários por meio de webcam, com armazenamento local de dados e interface gráfica. 
+​
 
 ## Descrição
 
 Este projeto foi desenvolvido como uma aplicação desktop para demonstrar o uso de técnicas de visão computacional e autenticação biométrica em um sistema de controle de acesso. A aplicação permite cadastrar usuários, capturar imagens faciais, treinar um modelo de reconhecimento e identificar automaticamente o usuário por meio da câmera do computador.
 
-A proposta do sistema é simular um cenário de autenticação biométrica em que apenas usuários previamente cadastrados podem ser reconhecidos pela aplicação. O projeto também serve como estudo prático de integração entre interface gráfica, banco de dados embarcado, processamento de imagem e reconhecimento facial em ambiente Java. [web:314][web:321]
+A proposta do sistema é simular um cenário de autenticação biométrica em que apenas usuários previamente cadastrados podem ser reconhecidos pela aplicação. O projeto também serve como estudo prático de integração entre interface gráfica, banco de dados embarcado, processamento de imagem e reconhecimento facial em ambiente Java.
+
+A aplicação permite cadastrar usuários, capturar imagens faciais pela webcam, treinar o reconhecimento facial e identificar automaticamente um usuário cadastrado. O empacotamento com app-image gera uma estrutura com executável, aplicação e runtime, que devem ser mantidos juntos para que o programa funcione corretamente. 
 
 ## Objetivo
 
@@ -58,40 +61,55 @@ src/main/java/br/gov/mma/facerec
 
 ## Banco de dados
 
-O sistema utiliza SQLite como banco de dados embarcado. Essa escolha permite que a aplicação funcione localmente sem necessidade de instalação e configuração de um servidor de banco, o que facilita a execução e a portabilidade do projeto. [web:314][web:322]
+O sistema utiliza SQLite como banco de dados embarcado. Essa escolha permite que a aplicação funcione localmente sem necessidade de instalação e configuração de um servidor de banco, o que facilita a execução e a portabilidade do projeto.
 
 Os dados gerados pela aplicação são armazenados localmente, incluindo:
 - arquivo de banco de dados;
 - imagens faciais capturadas;
 - arquivo do modelo treinado.
 
-## Requisitos para execução
+## Requisitos para execução (Apenas Windows)
 
-Para executar o projeto, é necessário ter instalado:
+Link do download: https://drive.google.com/file/d/14V760_sOgz4FxuEY8TdV1OcvtFk4tFtY/view?usp=sharing
 
-- Java
-- Maven
-- Webcam disponível no computador
+Tutorial de uso
+1. Baixe o arquivo
+Baixe o pacote disponibilizado no link acima. 
 
-Também é necessário permitir o acesso da aplicação à câmera, caso o sistema operacional solicite autorização.
+2. Extraia o conteúdo
+Extraia o .zip para uma pasta no computador, por exemplo na área de trabalho. Não execute o programa diretamente de dentro do arquivo compactado. 
+​
 
-## Como executar
+3. Verifique a estrutura
+Após extrair, a pasta deve conter pelo menos estes itens:
 
-Após clonar o repositório, execute o comando abaixo na raiz do projeto:
+text
+FaceRecognitionDesktop/
+├── app/
+├── runtime/
+└── FaceRecognitionDesktop.exe
+O executável precisa permanecer junto com as pastas app e runtime, porque a imagem gerada pelo jpackage usa essa estrutura para localizar os arquivos da aplicação e o runtime Java embutido. 
 
-```bash
-mvn clean compile exec:java
-```
+4. Abra o sistema
+Dê dois cliques em FaceRecognitionDesktop.exe. Se o Windows exibir um aviso de segurança, confirme a execução do aplicativo.
 
-## Fluxo de uso da aplicação
+5. Cadastre um usuário
+Ao abrir o sistema, informe o nome do usuário no campo de cadastro e confirme a operação. O sistema foi pensado para trabalhar com um cadastro simples antes da etapa de captura facial.
 
-1. Informar o nome do usuário.
-2. Cadastrar o usuário no sistema.
-3. Selecionar o usuário desejado.
-4. Abrir a webcam.
-5. Capturar as imagens faciais.
-6. Treinar o modelo de reconhecimento.
-7. Executar o reconhecimento facial.
+6. Abra a webcam
+Use o botão da interface destinado à abertura da câmera. A webcam precisa estar conectada e liberada no Windows para que a aplicação consiga capturar imagem corretamente.
+
+7. Capture as imagens faciais
+Com o usuário selecionado, faça a captura das amostras faciais. Essas imagens serão usadas pelo sistema para associar o rosto ao cadastro e permitir o reconhecimento posterior.
+
+8. Treine o reconhecimento
+Depois de capturar as imagens, execute a opção de treinamento do modelo. Essa etapa é necessária para que o sistema processe as amostras cadastradas antes da identificação. 
+
+9. Faça o reconhecimento
+Após o treinamento, utilize a opção de reconhecimento facial para identificar o usuário diante da webcam. O sistema compara a imagem capturada com os dados previamente cadastrados.
+
+10. Exclua um usuário, se necessário
+Caso queira remover um cadastro, use a funcionalidade de exclusão disponível na interface. Depois disso, pode ser necessário refazer o treinamento dependendo de como o projeto estiver estruturado.
 
 ## Finalidade acadêmica
 
