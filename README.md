@@ -18,7 +18,7 @@ O objetivo principal deste projeto é implementar um sistema de reconhecimento f
 - identificação de usuários pela webcam;
 - armazenamento local dos dados da aplicação.
 
-Além disso, o sistema busca demonstrar a viabilidade do uso de biometria facial como mecanismo de autenticação em aplicações computacionais. [web:314][web:322]
+Além disso, o sistema busca demonstrar a viabilidade do uso de biometria facial como mecanismo de autenticação em aplicações computacionais.
 
 ## Funcionalidades
 
