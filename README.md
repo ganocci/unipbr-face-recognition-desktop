@@ -1,56 +1,98 @@
-# Reconhecimento Facial Desktop - unip.br
+# unipbr-face-recognition-desktop
 
-Projeto desktop em Java com Swing, webcam, OpenCV/JavaCV e SQLite para cadastro de usuários com rosto e identificação automática por reconhecimento facial para a organização unip.br.
+Sistema desktop de reconhecimento facial desenvolvido em Java com o objetivo de realizar o cadastro e a identificação de usuários por biometria facial, utilizando captura por webcam e armazenamento local em banco de dados SQLite.
 
-## O que mudou
-Esta versão não depende mais de MySQL. O sistema agora usa SQLite, que é um banco embarcado em arquivo local. Isso facilita rodar em outras máquinas e futuramente gerar um executável com o banco já junto da aplicação. [web:158][web:166]
+## Descrição
+
+Este projeto foi desenvolvido como uma aplicação desktop para demonstrar o uso de técnicas de visão computacional e autenticação biométrica em um sistema de controle de acesso. A aplicação permite cadastrar usuários, capturar imagens faciais, treinar um modelo de reconhecimento e identificar automaticamente o usuário por meio da câmera do computador.
+
+A proposta do sistema é simular um cenário de autenticação biométrica em que apenas usuários previamente cadastrados podem ser reconhecidos pela aplicação. O projeto também serve como estudo prático de integração entre interface gráfica, banco de dados embarcado, processamento de imagem e reconhecimento facial em ambiente Java. [web:314][web:321]
+
+## Objetivo
+
+O objetivo principal deste projeto é implementar um sistema de reconhecimento facial em ambiente desktop, integrando:
+
+- cadastro de usuários;
+- captura de imagens faciais;
+- treinamento de modelo de reconhecimento;
+- identificação de usuários pela webcam;
+- armazenamento local dos dados da aplicação.
+
+Além disso, o sistema busca demonstrar a viabilidade do uso de biometria facial como mecanismo de autenticação em aplicações computacionais. [web:314][web:322]
+
+## Funcionalidades
+
+- Cadastro de usuários pelo nome.
+- Listagem de usuários cadastrados.
+- Exclusão de usuários.
+- Captura de múltiplas imagens faciais por usuário.
+- Treinamento do modelo de reconhecimento facial.
+- Reconhecimento facial em tempo real por webcam.
+- Armazenamento local do banco de dados e dos arquivos do modelo.
+
+## Tecnologias utilizadas
+
+O projeto foi desenvolvido com as seguintes tecnologias e bibliotecas:
+
+- **Java**: linguagem principal da aplicação.
+- **Swing**: construção da interface gráfica desktop.
+- **Maven**: gerenciamento de dependências e automação de build. [web:318][web:322]
+- **SQLite**: banco de dados embarcado para persistência local dos dados. [web:314][web:321]
+- **OpenCV / JavaCV**: captura, processamento de imagem e reconhecimento facial.
+- **FlatLaf**: biblioteca utilizada para melhorar a aparência visual da interface Swing.
+
+## Estrutura geral do sistema
+
+A aplicação está organizada em camadas para separar responsabilidades entre interface, regras de negócio e persistência de dados.
+
+```text
+src/main/java/br/gov/mma/facerec
+├── config      -> configurações gerais da aplicação
+├── db          -> conexão e inicialização do banco de dados
+├── model       -> classes de modelo
+├── repo        -> acesso aos dados
+├── service     -> regras de negócio
+├── ui          -> interface gráfica
+└── util        -> classes utilitárias
+```
 
 ## Banco de dados
-O banco agora é criado automaticamente no arquivo:
-- `data/unipbr-face.db`
 
-Não é necessário instalar MySQL, criar usuário, configurar senha ou subir serviço de banco. O SQLite funciona diretamente por JDBC em um arquivo local. [web:158][web:170]
+O sistema utiliza SQLite como banco de dados embarcado. Essa escolha permite que a aplicação funcione localmente sem necessidade de instalação e configuração de um servidor de banco, o que facilita a execução e a portabilidade do projeto. [web:314][web:322]
 
-## Estrutura gerada automaticamente
-Ao iniciar a aplicação, o sistema cria se não existirem:
-- pasta `data/`
-- pasta `data/faces/`
-- arquivo `data/unipbr-face.db`
-- tabelas `usuarios`, `faces_cadastradas` e `acessos_reconhecimento`
+Os dados gerados pela aplicação são armazenados localmente, incluindo:
+- arquivo de banco de dados;
+- imagens faciais capturadas;
+- arquivo do modelo treinado.
 
-## Requisitos para rodar na sua máquina
-Você só precisa ter:
-- Java instalado
-- Maven instalado
-- Webcam disponível
+## Requisitos para execução
 
-Você não precisa mais instalar MySQL. [web:158][web:166]
+Para executar o projeto, é necessário ter instalado:
+
+- Java
+- Maven
+- Webcam disponível no computador
+
+Também é necessário permitir o acesso da aplicação à câmera, caso o sistema operacional solicite autorização.
 
 ## Como executar
+
+Após clonar o repositório, execute o comando abaixo na raiz do projeto:
+
 ```bash
 mvn clean compile exec:java
 ```
 
-## O que você precisa mudar na sua máquina
-1. Remover a dependência mental do MySQL: ele não será mais usado por este projeto. [web:158]
-2. Atualizar o projeto com esta nova versão. [web:167]
-3. Rodar normalmente com Maven. [web:164]
-4. Verificar se a pasta `data/` foi criada ao lado do projeto. [web:166]
+## Fluxo de uso da aplicação
 
-## Fluxo de uso
-1. Digite o nome do usuário.
-2. Clique em `Cadastrar usuário`.
-3. Selecione o usuário na lista.
-4. Clique em `Abrir webcam`.
-5. Clique em `Capturar rostos`.
-6. Clique em `Treinar modelo`.
-7. Clique em `Reconhecer usuário`.
-8. Se quiser, clique em `Excluir usuário`.
+1. Informar o nome do usuário.
+2. Cadastrar o usuário no sistema.
+3. Selecionar o usuário desejado.
+4. Abrir a webcam.
+5. Capturar as imagens faciais.
+6. Treinar o modelo de reconhecimento.
+7. Executar o reconhecimento facial.
 
-## Arquivos importantes
-- Banco: `data/unipbr-face.db`
-- Faces capturadas: `data/faces/`
-- Modelo treinado: `data/lbph-model.yml`
+## Finalidade acadêmica
 
-## Próximo passo
-Depois de validar esta versão com SQLite, o próximo passo ideal é gerar um `.exe` com `jpackage`, empacotando a runtime do Java junto com a aplicação. [web:145][web:150][web:169]
+Este projeto possui finalidade acadêmica e demonstrativa, com foco no estudo de autenticação biométrica, visão computacional e desenvolvimento de aplicações desktop em Java. Sua implementação busca integrar conceitos de banco de dados, programação orientada a objetos, interface gráfica e processamento de imagens em um único sistema. [web:314][web:322]
